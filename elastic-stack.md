@@ -80,4 +80,31 @@ open kibana : http://${IP}:5601
 
 > 클라우드 환경일 경우 클라우드 방화벽 오픈 확인 필요
 
+## logstash 실행
 
+* 데모용 데이터 가져오기
+
+<pre><code>
+cd ~
+git clone https://github.com/freepsw/demo-spark-analytics.git 
+</code></pre>
+
+* 설정파일 수정
+
+<pre><code>
+vi ~/demo-spark-analytics/00.stage1/logstash_stage1.conf
+</code></pre>
+> path와 hosts 부분을 각자 환경에 맞추어 수정
+
+* logstash 기동
+
+<pre><code>
+cd ~/demo-spark-analytics/00.stage1
+nohup logstash -f logstash_stage1.conf &
+</code></pre>
+
+* 결과 확인
+
+<pre><code>
+http://{IP}:9200/ba_realtime/_count
+</code></pre>
