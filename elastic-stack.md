@@ -116,9 +116,9 @@ http://{IP}:9200/ba_realtime/_count
 
 <pre><code>
 cd ~/demo-spark-analytics/00.stage1
-python data_generator.py
+python data_generator.py 
+# 1,000,000건이 저장된 tracks.csv에서 파일을 읽어서, 랜덤한 시간 간격으로 tracks_live.csv에 쓴다.
 </code></pre>
-> 1,000,000건이 저장된 tracks.csv에서 파일을 읽어서, 랜덤한 시간 간격으로 tracks_live.csv에 쓴다.
 > logstash 기동 유지 필요
 
 * kibana 화면 설정
@@ -127,4 +127,4 @@ python data_generator.py
 http://{IP}:5601/
 https://github.com/freepsw/demo-spark-analytics/blob/master/00.stage1/kibana_visualization_guide_stage1.pptx
 </code></pre>
-> 자세한 매뉴얼은 PPT 문서 보면서 따라하면 됨
+> 설정 절차는 PPT 문서를 보고 따라해볼 것
