@@ -57,17 +57,21 @@ source ~/.bash_profile
 
 ## elasticsearch, kibana 실행
 
+* elasticsearch 실행
+
 <pre><code>
 cd ~
 nohup elasticsearch-2.4.0/bin/elasticsearch &
 </code></pre>
+
+* kibana 실행
 
 <pre><code>
 cd ~
 nohup kibana-4.6.2-linux-x86_64/bin/kibana &
 </code></pre>
 
-* 확인
+* 기동 확인
 
 <pre><code>
 open elasticsearch : http://${IP}:9200/_plugin/head/
