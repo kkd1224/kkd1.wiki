@@ -57,16 +57,22 @@ source ~/.bash_profile
 
 ## elasticsearch, kibana 실행
 
+<pre><code>
 cd ~
 nohup elasticsearch-2.4.0/bin/elasticsearch &
+</code></pre>
 
+<pre><code>
 cd ~
 nohup kibana-4.6.2-linux-x86_64/bin/kibana &
+</code></pre>
 
 * 확인
 
+<pre><code>
 open elasticsearch : http://${IP}:9200/_plugin/head/
 open kibana : http://${IP}:5601
+</code></pre>
 
 > 클라우드 환경일 경우 클라우드 방화벽 오픈 확인 필요
 
