@@ -18,13 +18,17 @@ OS 환경: centos 7
 
 #### download
 
-<pre><code>wget https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/2.4.0/elasticsearch-2.4.0.tar.gz</pre></code>
-`tar xvf elasticsearch-2.4.0.tar.gz`
+<pre><code>
+wget https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/2.4.0/elasticsearch-2.4.0.tar.gz
+tar xvf elasticsearch-2.4.0.tar.gz
+</pre></code>
 
 #### install plugin
 
-`cd elasticsearch-2.4.0`
-`bin/plugin install mobz/elasticsearch-head`
+<pre><code>
+cd elasticsearch-2.4.0
+bin/plugin install mobz/elasticsearch-head
+</pre></code>
 
 #### 참고
 
