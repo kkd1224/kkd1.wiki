@@ -108,3 +108,23 @@ nohup logstash -f logstash_stage1.conf &
 <pre><code>
 http://{IP}:9200/ba_realtime/_count
 </code></pre>
+> 결과가 안 나오는 경우는 아래 실시간 데이터 확인 세션에서 결과 확인
+
+## kibana 통해서 실시간 데이터 확인
+
+* 데이터 생성
+
+<pre><code>
+cd ~/demo-spark-analytics/00.stage1
+python data_generator.py
+</code></pre>
+> 1,000,000건이 저장된 tracks.csv에서 파일을 읽어서, 랜덤한 시간 간격으로 tracks_live.csv에 쓴다.
+> logstash 기동 유지 필요
+
+* kibana 화면 설정
+
+<pre><code>
+http://{IP}:5601/
+https://github.com/freepsw/demo-spark-analytics/blob/master/00.stage1/kibana_visualization_guide_stage1.pptx
+</code></pre>
+> 자세한 매뉴얼은 PPT 문서 보면서 따라하면 됨
