@@ -2,7 +2,9 @@
 
 0. OS 환경
 
+<pre><code>
 centos 7
+</pre></code>
 
 1. java 설치
 
@@ -11,8 +13,6 @@ yum install java -y
 </pre></code>
 
 2. elasticsearh 설치
-
-#### download
 
 <pre><code>
 cd ~
@@ -44,24 +44,19 @@ tar xvf kibana-4.6.2-linux-x86_64.tar.gz
 
 4. logstash 설치
 
+<pre><code>
+cd ~
+wget https://download.elastic.co/logstash/logstash/logstash-2.4.0.tar.gz
+tar xvf logstash-2.4.0.tar.gz
+</pre></code>
 
+#### PATH 설정
 
+<pre><code>
+vi ~/.bash_profile
+export PATH=$PATH:~/logstash-2.4.0/bin
 
+source ~/.bash_profile
+</pre></code>
 
-
-
-
-
-
-
-#### 참고
-
-마크다운 작성법 
-`https://gist.github.com/ihoneymon/652be052a0727ad59601`
-
-docker 전용 linux 
-`docker pull ovirtguestagent/centos7-atomic`
-
-elastic-stack 서비스 등록
-`https://sarc.io/index.php/aws/583-elk-linux`
-
+## elastic-stack 설치
