@@ -1,6 +1,8 @@
 ## elastic-stack 설치
 
-OS 환경: centos 7
+0. OS 환경
+
+centos 7
 
 1. java 설치
 
