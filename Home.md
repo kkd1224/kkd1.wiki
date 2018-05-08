@@ -1,0 +1,39 @@
+## 해야할 일
+
+1. elastic-stack 튜토리얼 
+
+`https://github.com/freepsw/demo-spark-analytics`
+
+2. elastic-stack 설치된 docker 생성
+
+## elastic-stack 설치
+
+OS 환경: centos 7
+
+1. java 설치
+
+`yum install java -y`
+
+2. elasticsearh 설치
+
+#### download
+
+wget https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/2.4.0/elasticsearch-2.4.0.tar.gz
+tar xvf elasticsearch-2.4.0.tar.gz
+
+#### install plugin
+
+cd elasticsearch-2.4.0
+bin/plugin install mobz/elasticsearch-head
+
+#### 참고
+
+마크다운 작성법 
+`https://gist.github.com/ihoneymon/652be052a0727ad59601`
+
+docker 전용 linux 
+`docker pull ovirtguestagent/centos7-atomic`
+
+elastic-stack 서비스 등록
+`https://sarc.io/index.php/aws/583-elk-linux`
+
