@@ -21,6 +21,7 @@ yum install java -y
 #### download
 
 <pre><code>
+cd ~
 wget https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/2.4.0/elasticsearch-2.4.0.tar.gz
 tar xvf elasticsearch-2.4.0.tar.gz
 </pre></code>
@@ -38,6 +39,26 @@ bin/plugin install mobz/elasticsearch-head
 vi config/elasticsearch.yml
 network.host: 0.0.0.0   (맨 앞에 스페이스와, ":" 다음에 스페이스를 추가해야 함.)
 </pre></code>
+
+3. kibana 설치
+
+<pre><code>
+cd ~
+wget https://download.elastic.co/kibana/kibana/kibana-4.6.2-linux-x86_64.tar.gz
+tar xvf kibana-4.6.2-linux-x86_64.tar.gz
+</pre></code>
+
+4. logstash 설치
+
+
+
+
+
+
+
+
+
+
 
 #### 참고
 
