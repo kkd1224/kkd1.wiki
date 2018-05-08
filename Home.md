@@ -32,6 +32,13 @@ cd elasticsearch-2.4.0
 bin/plugin install mobz/elasticsearch-head
 </pre></code>
 
+#### network 설정
+
+<pre><code>
+vi config/elasticsearch.yml
+network.host: 0.0.0.0   (맨 앞에 스페이스와, ":" 다음에 스페이스를 추가해야 함.)
+</pre></code>
+
 #### 참고
 
 마크다운 작성법 
