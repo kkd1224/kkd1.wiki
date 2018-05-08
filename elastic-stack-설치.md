@@ -20,14 +20,14 @@ wget https://download.elastic.co/elasticsearch/release/org/elasticsearch/distrib
 tar xvf elasticsearch-2.4.0.tar.gz
 </pre></code>
 
-#### > install plugin
+* install plugin
 
 <pre><code>
 cd elasticsearch-2.4.0
 bin/plugin install mobz/elasticsearch-head
 </pre></code>
 
-#### > network 설정
+* network 설정
 
 <pre><code>
 vi config/elasticsearch.yml
@@ -50,7 +50,7 @@ wget https://download.elastic.co/logstash/logstash/logstash-2.4.0.tar.gz
 tar xvf logstash-2.4.0.tar.gz
 </pre></code>
 
-#### > PATH 설정
+* PATH 설정
 
 <pre><code>
 vi ~/.bash_profile
