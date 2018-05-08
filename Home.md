@@ -5,3 +5,14 @@
 `https://github.com/freepsw/demo-spark-analytics`
 
 2. elastic-stack 설치된 docker 생성
+
+#### 참고
+
+마크다운 작성법 
+`https://gist.github.com/ihoneymon/652be052a0727ad59601`
+
+docker 전용 linux 
+`docker pull ovirtguestagent/centos7-atomic`
+
+elastic-stack 서비스 등록
+`https://sarc.io/index.php/aws/583-elk-linux`
