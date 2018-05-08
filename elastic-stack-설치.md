@@ -1,18 +1,18 @@
 ## elastic-stack 설치
 
-0. OS 환경
+### 0. OS 환경
 
 <pre><code>
 centos 7
 </pre></code>
 
-1. java 설치
+### 1. java 설치
 
 <pre><code>
 yum install java -y
 </pre></code>
 
-2. elasticsearh 설치
+### 2. elasticsearh 설치
 
 <pre><code>
 cd ~
@@ -34,7 +34,7 @@ vi config/elasticsearch.yml
 network.host: 0.0.0.0   (맨 앞에 스페이스와, ":" 다음에 스페이스를 추가해야 함.)
 </pre></code>
 
-3. kibana 설치
+### 3. kibana 설치
 
 <pre><code>
 cd ~
@@ -42,7 +42,7 @@ wget https://download.elastic.co/kibana/kibana/kibana-4.6.2-linux-x86_64.tar.gz
 tar xvf kibana-4.6.2-linux-x86_64.tar.gz
 </pre></code>
 
-4. logstash 설치
+### 4. logstash 설치
 
 <pre><code>
 cd ~
@@ -59,4 +59,6 @@ export PATH=$PATH:~/logstash-2.4.0/bin
 source ~/.bash_profile
 </pre></code>
 
-## elastic-stack 설치
+## elastic, kibana 실행
+
+
