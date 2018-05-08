@@ -18,7 +18,7 @@ OS 환경: centos 7
 
 #### download
 
-`wget https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/2.4.0/elasticsearch-2.4.0.tar.gz`
+<pre><code>wget https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/2.4.0/elasticsearch-2.4.0.tar.gz</pre></code>
 `tar xvf elasticsearch-2.4.0.tar.gz`
 
 #### install plugin
