@@ -12,7 +12,9 @@ OS 환경: centos 7
 
 1. java 설치
 
-`yum install java -y`
+<pre><code>
+yum install java -y
+</pre></code>
 
 2. elasticsearh 설치
 
