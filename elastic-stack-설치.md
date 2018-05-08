@@ -59,6 +59,16 @@ export PATH=$PATH:~/logstash-2.4.0/bin
 source ~/.bash_profile
 </pre></code>
 
-## elastic, kibana 실행
+## elasticsearch, kibana 실행
+
+> cd ~/demo-spark-analytics/sw/elasticsearch-2.4.0
+> bin/elasticsearch
+
+> cd ~/demo-spark-analytics/sw/kibana-4.6.2-linux-x86_64
+> bin/kibana
+
+open with web browser
+open elasticsearch : http://localhost:9200/_plugin/head/
+open kibana : http://localhost:5601
 
 
