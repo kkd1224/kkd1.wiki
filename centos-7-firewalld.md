@@ -17,7 +17,7 @@ sudo firewall-cmd --get-default-zone
 sudo firewall-cmd --permanent --zone=public --list-all
 </code></pre>
 
-* firewalld 와 ipset를 이용한 특정 대역 외 접속 통제
+* firewalld을 이용한 특정 대역 외 접속 통제
 <pre><code>
 firewall-cmd --permanent --new-ipset=whitelist --type=hash:net
 firewall-cmd --reload
