@@ -17,6 +17,7 @@ sysctl -w vm.max_map_count=262144
 <pre><code>
 firewall-cmd --permanent --zone=public --add-port=9200/tcp
 firewall-cmd --reload
+firewall-cmd --permanent --zone=public --list-all
 </code></pre>
 
 * elasticsearch.yml 설정
