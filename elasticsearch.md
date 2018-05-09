@@ -11,6 +11,7 @@ elastic sort nproc 65536
 
 [2]: max virtual memory areas vm.max_map_count [65530] is too low, increase to at least [262144]
 sysctl -w vm.max_map_count=262144
+cat /proc/sys/vm/max_map_count
 </code></pre>
 
 * OS방화벽 오픈
@@ -23,5 +24,12 @@ firewall-cmd --permanent --zone=public --list-all
 * elasticsearch.yml 설정
 <pre><code>
 network.host: 0.0.0.0
+</code></pre>
+
+* kibana.yml 설정
+<pre><code>
+server.port: 5601
+server.host: ${IP}
+elasticsearch.url: "http://${IP}:9200"
 </code></pre>
 
