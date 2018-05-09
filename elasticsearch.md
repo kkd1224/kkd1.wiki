@@ -1,11 +1,24 @@
 ## elasticsearch 설정
 
+* OS 설정
+
+[1]: max file descriptors [4096] for elasticsearch process is too low, increase to at least [65536]
+
+vi /etc/security/limits.conf
+elastic hard nofile 65536
+elastic soft nofile 65536
+elastic hard nproc 65536
+elastic sort nproc 65536
+
+[2]: max virtual memory areas vm.max_map_count [65530] is too low, increase to at least [262144]
+
+sysctl -w vm.max_map_count=262144
+
+firewall-cmd --permanent --zone=public --add-port=9200/tcp
+firewall-cmd --reload
+
 * elasticsearch.yml 설정
 <pre><code>
 network.host: 0.0.0.0
 </code></pre>
 
-* jvm.options 설정
-<pre><code>
--Des.insecure.allow.root=true
-</code></pre>
