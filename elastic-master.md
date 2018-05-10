@@ -33,3 +33,10 @@ server.host: ${IP}
 elasticsearch.url: "http://${IP}:9200"
 </code></pre>
 
+* kibana.yml 설정
+<pre><code>
+vi ~/.bash_profile
+export PATH=$PATH:~/logstash-6.2.4/bin
+
+source ~/.bash_profile
+</code></pre>
