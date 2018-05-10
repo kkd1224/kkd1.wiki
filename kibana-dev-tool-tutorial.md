@@ -389,5 +389,70 @@ PUT famous-librarians/librarian/1
   "description": "bla bla"
 }
 
+PUT famous-librarians/librarian/2
+{
+  "name": "John J. Beckley",
+  "favourite-colors": [
+    "Red",
+    "off-white"
+  ],
+  "birth-date": "1757-08-07",
+  "hometown": {
+    "lat": 51.507222,
+    "lon": -0.1275
+  },
+  "description": "abc"
+}
+
+GET famous-librarians/_search
+{
+  "query": {
+    "query_string": {
+      "fields": [
+        "favourite-colors"
+      ],
+      "query": "Yellow OR off-white"
+    }
+  }
+}
+
+GET famous-librarians/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match_all": {}
+        }
+      ],
+      "filter": {
+        "range": {
+          "birth-date": {
+            "gte": "now-200y",
+            "lte": "2000-01-01"
+          }
+        }
+      }
+    }
+  }
+}
+
+GET famous-librarians/_search
+{
+  "query": {
+    "bool": {
+      "filter": {
+        "geo_distance": {
+          "distance": "200km",
+          "hometown": {
+            "lat": 32.41,
+            "lon": -86.92
+          }
+        }
+      }
+    }
+  }
+}
+
 </code></pre>
 
