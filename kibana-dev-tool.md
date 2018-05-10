@@ -169,5 +169,225 @@ GET library/_search
     }
   }
 }
+
+GET library/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "title": "dog"
+          }
+        }
+      ],
+      "filter": {
+        "range": {
+          "price": {
+            "gte": 5,
+            "lte": 10
+          }
+        }
+      }
+    }
+  }
+}
+
+GET library/_search
+{
+  "query": {
+    "bool": {
+      "filter": {
+        "range": {
+          "price": {
+            "gt": 5
+          }
+        }
+      }
+    }
+  }
+}
+
+GET library/_analyze
+{
+  "tokenizer": "standard",
+  "text": "Brown fox brown dog"
+}
+
+GET library/_analyze
+{
+  "tokenizer": "standard",
+  "filter": [
+    "lowercase"
+  ],
+  "text": "Brown fox brown dog"
+}
+
+GET library/_analyze
+{
+  "tokenizer": "standard",
+  "filter": [
+    "lowercase",
+    "unique"
+  ],
+  "text": "Brown brown brown fox brown dog"
+}
+
+GET library/_analyze
+{
+  "tokenizer": "standard",
+  "filter": [
+    "lowercase"
+  ],
+  "text": "THE quick.brown_FOx jumped! $19.95 @ 3.0"
+}
+
+GET library/_analyze
+{
+  "tokenizer": "letter",
+  "filter": [
+    "lowercase"
+  ],
+  "text": "THE quick.brown_FOx jumped! $19.95 @ 3.0"
+}
+
+GET library/_analyze
+{
+  "tokenizer": "standard",
+  "text": "elastic@example.com website: https://www.elastic.co"
+}
+
+GET library/_analyze
+{
+  "tokenizer": "uax_url_email",
+  "text": "elastic@example.com website: https://www.elastic.co"
+}
+
+GET library/_search
+{
+  "size": 0,
+  "aggs": {
+    "popular-colors": {
+      "terms": {
+        "field": "colors.keyword"
+      }
+    }
+  }
+}
+
+GET library/_search
+{
+  "query": {
+    "match": {
+      "title": "dog"
+    }
+  }, 
+  "aggs": {
+    "popular-colors": {
+      "terms": {
+        "field": "colors.keyword"
+      }
+    }
+  }
+}
+
+GET library/_search
+{
+  "size": 0,
+  "aggs": {
+    "price-statistics": {
+      "stats": {
+        "field": "price"
+      }
+    },
+    "popular-colors": {
+      "terms": {
+        "field": "colors.keyword"
+      },
+      "aggs": {
+        "avg-price-per-color": {
+          "avg": {
+            "field": "price"
+          }
+        }
+      }
+    }
+  }
+}
+
+GET library/books/1
+
+POST library/books/1
+{
+  "title": "The quick brow fox",
+  "price": 10,
+  "colors": ["red","green","blue"]
+}
+
+POST library/books/1/_update
+{
+  "doc": {
+    "title": "The quick fantastic fox"
+  }
+}
+
+GET library/_mapping
+
+PUT famous-librarians
+{
+  "settings": {
+    "number_of_shards": 2,
+    "number_of_replicas": 0,
+    "analysis": {
+      "analyzer": {
+        "my-desc-analyzer": {
+          "type": "custom",
+          "tokenizer": "uax_url_email",
+          "filter": [
+            "lowercase"
+          ]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "librarian": {
+      "properties": {
+        "name": {
+          "type": "text"
+        },
+        "favourite-colors": {
+          "type": "keyword"
+        },
+        "birth-date": {
+          "type": "date"
+        },
+        "hometown": {
+          "type": "geo_point"
+        },
+        "description": {
+          "type": "text",
+          "analyzer": "my-desc-analyzer"
+        }
+      }
+    }
+  }
+}
+
+PUT famous-librarians/librarian/1
+{
+  "name": "Sarah Byrd Askew",
+  "favourite-colors": [
+    "Yellow",
+    "light-grey"
+  ],
+  "birth-date": "1877-02-15",
+  "hometown": {
+    "lat": 32.349722,
+    "lon": -87.641111
+  },
+  "description": "bla bla"
+}
+
 </code></pre>
 
