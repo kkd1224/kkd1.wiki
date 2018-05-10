@@ -1,3 +1,4 @@
+<pre><code>
 PUT library
 {
   "settings": {
@@ -168,5 +169,5 @@ GET library/_search
     }
   }
 }
-
+</code></pre>
 
