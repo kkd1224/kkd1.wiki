@@ -7,7 +7,7 @@ https://www.elastic.co/downloads/beats/winlogbeat
 <pre><code>
 1) C:\Program Files 경로에 압축해제
 
-2) 디렉토리 이름을 winlogbeat-<version> 에서 winlogbeat로 변경
+2) 디렉토리 이름을 winlogbeat-\<version\> 에서 winlogbeat로 변경
 
 3) PowerShell 를 관리자 권한으로 실행
 
