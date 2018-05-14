@@ -10,6 +10,7 @@ https://www.elastic.co/downloads/beats/winlogbeat
 2) 디렉토리 이름을 winlogbeat-<version> 에서 winlogbeat로 변경
 
 3) PowerShell 를 관리자 권한으로 실행
+
 cd 'C:\Program Files\Winlogbeat'
 PowerShell.exe -ExecutionPolicy UnRestricted -File .\install-service-winlogbeat.ps1
 </code></pre>
