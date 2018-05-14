@@ -35,7 +35,7 @@ setup.kibana:
 
 * kibana dashboard 설정
 <pre><code>
-winlogbeat setup --dashboards
+.\winlogbeat setup --dashboards
 </code></pre>
 
 * winlogbeat 시작/중지
