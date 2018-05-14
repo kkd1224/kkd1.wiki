@@ -17,6 +17,7 @@ cat /proc/sys/vm/max_map_count
 * OS방화벽 오픈
 <pre><code>
 firewall-cmd --permanent --zone=public --add-port=9200/tcp
+firewall-cmd --permanent --zone=public --add-port=5601/tcp
 firewall-cmd --reload
 firewall-cmd --permanent --zone=public --list-all
 </code></pre>
@@ -39,4 +40,15 @@ vi ~/.bash_profile
 export PATH=$PATH:~/logstash-6.2.4/bin
 
 source ~/.bash_profile
+</code></pre>
+
+* X-pack 설치
+<pre><code>
+bin/elasticsearch-plugin install x-pack
+bin/elasticsearch
+bin/x-pack/setup-passwords interactive
+bin/kibana-plugin install x-pack
+vi kibana.yml 
+elasticsearch.username: "kibana"
+elasticsearch.username: "$PASSWORD"
 </code></pre>
