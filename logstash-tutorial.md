@@ -114,6 +114,7 @@ filter {
       match => {
         message => "%{COMBINEDAPACHELOG}"
         remove_field => "message"
+      }
     }
 
     geoip {
@@ -131,6 +132,10 @@ filter {
 output {
   elasticsearch {
     hosts => ["localhost:9200"]
+    index => "accesslog-%{+YYYY.MM.dd}"
+    user => "elastic"
+    password => "${PASSWORD}"
+
   }
 }
 
@@ -139,21 +144,53 @@ output {
 <pre><code>
 vi  weblog-sample.log
 
-127.0.0.1 - - [05/Feb/2012:17:11:55 +0000] "GET / HTTP/1.1" 200 140 "-" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.5 Safari/535.19"
+127.0.0.1 - - [05/May/2018:17:11:55 +0000] "GET / HTTP/1.1" 200 140 "-" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.5 Safari/535.19"
 
 cat weblog-sample.log | nc localhost 9900
+</code></pre>
+> kibana 에서 데이터 확인
 
+* templete 생성
+> kibana devtool 에서 아래 명령어 실행
+<pre><code>
+PUT _template/access
 {
-          "port" => 39782,
-    "@timestamp" => 2018-05-15T07:16:52.178Z,
-      "@version" => "1",
-       "message" => "127.0.0.1 - - [05/Feb/2012:17:11:55 +0000] \"GET / HTTP/1.1\" 200 140 \"-\" \"Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.5 Safari/535.19\"",
-          "host" => "tcl-master.skcc.com",
-          "tags" => [
-        [0] "_grokparsefailure"
-    ]
+  "index_patterns" : "access*",
+  "settings" : { "index.refresh_interval" : "5s" },
+  "mappings" : {
+    "geoip"  : {
+      "dynamic": true,
+      "properties" : {
+        "ip": { "type": "ip" },
+        "location" : { "type" : "geo_point" },
+        "latitude" : { "type" : "half_float" },
+        "longitude" : { "type" : "half_float" }
+      }
+    }
+  }
 }
+</code></pre>
 
+* templete 적용
+
+<pre><code>
+vi test.conf
+
+output {
+  elasticsearch {
+    hosts => ["localhost:9200"]
+    index => "accesslog-%{+YYYY.MM.dd}"
+    user => "elastic"
+    password => "Rlatjdtn#1"
+    template_name => "access" # 이 부분 추가
+  }
+}
+</code></pre>
+
+* logstash 상태 확인
+<pre><code>
+curl localhost:9600/_node?pretty
+curl localhost:9600/_node/stats?pretty
 </code></pre>
 
 
