@@ -181,7 +181,7 @@ output {
     hosts => ["localhost:9200"]
     index => "accesslog-%{+YYYY.MM.dd}"
     user => "elastic"
-    password => "Rlatjdtn#1"
+    password => "${PASSWORD}"
     template_name => "access" # 이 부분 추가
   }
 }
