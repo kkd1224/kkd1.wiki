@@ -4,6 +4,7 @@ https://www.elastic.co/downloads/beats/metricbeat
 </code></pre>
 
 * metricbeat 설치
+> windows 환경
 <pre><code>
 1) C:\Program Files 경로에 압축해제
 
