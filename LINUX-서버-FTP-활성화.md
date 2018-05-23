@@ -1,6 +1,5 @@
 * LINUX 서버 FTP 활성화
 <pre><code>
-
 yum -y install vsftpd
 
 vi /etc/vsftpd/vsftpd.conf
