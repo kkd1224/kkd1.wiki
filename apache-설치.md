@@ -1,4 +1,2 @@
-> apache-tomcat-8.5.29-template-20180320.tar
-> apache-tomcat-8.5.29-patchset-20180320.tar
+> apache 2.4.29 버전 템플릿 이용
 
-> 
