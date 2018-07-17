@@ -28,6 +28,18 @@ setup.kibana:
   password: "${PASSWORD}"
 </code></pre>
 
+* index name 변경
+<pre><code>
+output.elasticsearch:
+  # Array of hosts to connect to.
+  hosts: ["localhost:9200"]
+  index: "api-access-%{+yyyy.MM.dd}"
+setup.template:
+  name: 'api-access'
+  pattern: 'api-access-*'
+  enabled: false
+</code></pre>
+
 * apache2 modules 설정
 <pre><code>
 https://www.elastic.co/guide/en/beats/filebeat/6.2/filebeat-module-apache2.html
