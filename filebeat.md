@@ -28,6 +28,11 @@ setup.kibana:
   password: "${PASSWORD}"
 </code></pre>
 
+* modules 설정
+<pre><code>
+https://www.elastic.co/guide/en/beats/filebeat/6.2/filebeat-module-apache2.html
+</code></pre>
+
 * filebeat.yml 확인
 <pre><code>
 ./filebeat test config -c filebeat.yml -e
