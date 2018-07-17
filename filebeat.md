@@ -28,9 +28,12 @@ setup.kibana:
   password: "${PASSWORD}"
 </code></pre>
 
-* modules 설정
+* apache2 modules 설정
 <pre><code>
 https://www.elastic.co/guide/en/beats/filebeat/6.2/filebeat-module-apache2.html
+
+bin/elasticsearch-plugin install ingest-user-agent
+bin/elasticsearch-plugin install ingest-geoip
 </code></pre>
 
 * filebeat.yml 확인
