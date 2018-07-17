@@ -34,6 +34,12 @@ https://www.elastic.co/guide/en/beats/filebeat/6.2/filebeat-module-apache2.html
 
 bin/elasticsearch-plugin install ingest-user-agent
 bin/elasticsearch-plugin install ingest-geoip
+
+인터넷이 안 되는 환경에서는 아래 경로에서 다운 받아서 서버에 업로드 후 설치
+https://artifacts.elastic.co/downloads/elasticsearch-plugins/ingest-user-agent/ingest-user-agent-6.2.4.zip
+https://artifacts.elastic.co/downloads/elasticsearch-plugins/ingest-geoip/ingest-geoip-6.2.4.zip
+
+bin/elasticsearch-plugin install file:///path/to/plugin.zip
 </code></pre>
 
 * filebeat.yml 확인
