@@ -193,4 +193,13 @@ curl localhost:9600/_node?pretty
 curl localhost:9600/_node/stats?pretty
 </code></pre>
 
+* logstash plugin offline 설치
+<pre><code>
+인터넷이 되는 logstash 서버에서
+bin/logstash-plugin install [PLUGINS]
+bin/logstash-plugin prepare-offline-pack --output PLUGINS.zip [PLUGINS]
+zip 파일을 offline 서버에 업로드
+bin/logstash-plugin install file://파일경로
+</code></pre>
+
 
