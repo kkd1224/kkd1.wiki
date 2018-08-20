@@ -59,13 +59,13 @@ filter {
   }
   else if [logtype] == "waslog" {
     grok {
-      patterns_dir => ["${LOGSTASH_HOME}/config/patterns"]
+      patterns_dir => ["${LOGSTASH_HOME}/config/patterns"] # 임의의 디렉토리, 로그에서 시간 추출 위해 패턴 사용
       match => { "message" => "%{JEUS_TIME:waslog_timestamp} %{GREEDYDATA:waslog_message}" }
     }
   }
   else if [logtype] == "dblog" {
     grok {
-      patterns_dir => ["${LOGSTASH_HOME}/config/patterns"]
+      patterns_dir => ["${LOGSTASH_HOME}/config/patterns"] # 임의의 디렉토리, 로그에서 시간 추출 위해 패턴 사용
       match => { "message" => "%{DB_TIME:dblog_timestamp} %{GREEDYDATA:dblog_message}" }
     }
   }
@@ -97,6 +97,12 @@ output {
     }
   }
 }
+</code></pre>
+
+* patterns 디렉토리 내 설정파일
+<pre><code>
+JEUS_TIME %{SYSLOG5424SD}%{NAGIOSTIME}
+DB_TIME %{DAY} %{CISCOTIMESTAMP}
 </code></pre>
 
 * jdbc.conf 설정
@@ -175,20 +181,123 @@ output {
 
 * packetbeat.yml 설정
 <pre><code>
+packetbeat.interfaces.device: any
 
+packetbeat.flows:
+  timeout: 30s
+  period: 10s
+
+packetbeat.protocols: 
+- type: http
+  ports: [80, 443, 8002, 8080, 9900]
+
+output.elasticsearch:
+  hosts: ["${ELASTICSEARCH_IP}:9200"]
+
+setup.dashboards.enabled: true
+setup.kibana.host: ${KIBANA_IP}:5601
 </code></pre>
 
 ## metricbeat 설정
 
 * metricbeat.yml 설정
 <pre><code>
+metricbeat.modules:
+- module: system
+  metricsets:
+    - cpu
+    - filesystem
+    - memory
+    - network
+    - process
+  enabled: true
+  period: 60s
+  processes: ['.*']
+  cpu_ticks: false
 
+output.elasticsearch:
+  hosts: ["${ELASTICSEARCH_IP}:9200"]
+
+setup.dashboards.enabled: true
+setup.kibana.host: ${KIBANA_IP}:5601
 </code></pre>
 
 ## filbeat 설정
 
-* filbeat.yml 설정
+* filbeat_sys.yml 설정
 <pre><code>
+filebeat.prospectors:
+- type: log
+  paths:
+    - /var/log/messages*
+    - /var/log/secure*
+  fields:
+    logtype: syslog
+  fields_under_root: true
 
+output.logstash:
+  hosts: ["${LOGSTASH_IP}:5044"]
+
+setup.dashboards.enabled: true
+setup.kibana.host: ${KIBANA_IP}:5601
 </code></pre>
 
+* filbeat_web.yml 설정
+<pre><code>
+filebeat.modules:
+- module: apache2
+  access:
+    enabled: true
+    var.paths: ["${WEB_LOG1}/access.log_*", "${WEB_LOG2}/access.log_*"]
+  error:
+    enabled: true
+    var.paths: ["${WEB_LOG3}/error.log_*"]
+
+output.elasticsearch:
+  hosts: ["${ELASTICSEARCH_IP}:9200"] # apache2 modules 사용으로 elastic search와 직접 연동
+
+setup.kibana:
+  host: ${KIBANA_IP}:5601
+</code></pre>
+
+* filbeat_was.yml 설정
+<pre><code>
+filebeat.prospectors:
+- type: log
+  paths:
+    - ${WAS_LOG1}/JeusServer*.log
+    - ${WAS_LOG2}/JeusServer*.log
+  exclude_files: ['\.gz$']
+  fields:
+    logtype: waslog
+  fields_under_root: true
+  multiline.pattern: '^\[[0-9]{4}'
+  multiline.negate: true
+  multiline.match: after
+
+output.logstash:
+  hosts: ["${LOGSTASH_IP}:5044"]
+
+setup.dashboards.enabled: true
+setup.kibana.host: ${KIBANA_IP}:5601
+</code></pre>
+
+* filbeat_db.yml 설정
+<pre><code>
+filebeat.prospectors:
+- type: log
+  paths:
+    - ${DB_LOG}/alert_*.log
+  fields:
+    logtype: dblog
+  fields_under_root: true
+  multiline.pattern: '^[Mon|Tue|Wed|Thu|Fri|Sat|Sun]'
+  multiline.negate: true
+  multiline.match: after
+
+output.logstash:
+  hosts: ["${LOGSTASH_IP}:5044"]
+
+setup.dashboards.enabled: true
+setup.kibana.host: ${KIBANA_IP}:5601
+</code></pre>
