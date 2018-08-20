@@ -236,7 +236,7 @@ filebeat.prospectors:
   fields_under_root: true
 
 output.logstash:
-  hosts: ["${LOGSTASH_IP}:5044"]
+  hosts: ["${LOGSTASH_IP}:5044"] # logstash grok 활용을 위한 연동
 
 setup.dashboards.enabled: true
 setup.kibana.host: ${KIBANA_IP}:5601
@@ -276,7 +276,7 @@ filebeat.prospectors:
   multiline.match: after
 
 output.logstash:
-  hosts: ["${LOGSTASH_IP}:5044"]
+  hosts: ["${LOGSTASH_IP}:5044"] # logstash grok 활용을 위한 연동
 
 setup.dashboards.enabled: true
 setup.kibana.host: ${KIBANA_IP}:5601
@@ -296,7 +296,7 @@ filebeat.prospectors:
   multiline.match: after
 
 output.logstash:
-  hosts: ["${LOGSTASH_IP}:5044"]
+  hosts: ["${LOGSTASH_IP}:5044"] # logstash grok 활용을 위한 연동
 
 setup.dashboards.enabled: true
 setup.kibana.host: ${KIBANA_IP}:5601
