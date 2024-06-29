@@ -1,10 +1,8 @@
 ## 해야할 일
 
-1. elastic-stack 튜토리얼 
+마이크로서비스 아키텍처 구축 내용 정리
 
-`https://github.com/freepsw/demo-spark-analytics`
-
-2. elastic-stack 설치된 docker 생성
+[마이크로서비스 아키텍처 구축](https://github.com/kkd1224/kkd1/wiki/마이크로서비스 아키텍처 구축)
 
 #### 참고
 
