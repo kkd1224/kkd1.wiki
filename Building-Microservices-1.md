@@ -1,4 +1,4 @@
-# 마이크로서비스 아키텍처 구축(Building Microservices) 내용 정리
+# 마이크로서비스 아키텍처 구축(Building Microservices)
 
 ### 저자 : 샘 뉴먼
 
