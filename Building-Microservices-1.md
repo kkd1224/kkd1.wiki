@@ -164,4 +164,4 @@ AWS, 구글 클라우드(GCP), 마이크로소프트 애저
 
 SaaS 서비스, 다양한 채널로 고객 서비스를 제공하려는 조직 등
 
-[Chapter 2](https://github.com/kkd1224/kkd1/wiki/%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EA%B5%AC%EC%B6%952)
+[Chapter 2](https://github.com/kkd1224/kkd1/wiki/Building-Microservices-2)
