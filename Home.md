@@ -2,7 +2,7 @@
 
 마이크로서비스 아키텍처 구축 내용 정리
 
-[마이크로서비스 아키텍처 구축](https://github.com/kkd1224/kkd1/wiki/Building-Microservices-1)
+[마이크로서비스 아키텍처 구축](https://github.com/kkd1224/kkd1/wiki/Building-Microservices)
 
 #### 참고
 
