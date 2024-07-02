@@ -8,7 +8,7 @@
 
 [도메인 주도 설계 핵심 : 반 버논](https://product.kyobobook.co.kr/detail/S000001804574)
 
-[도메인 주도 설계로 시작하는 마이크로서비스 개발 : 국내 저자](https://www.yes24.com/Product/Goods/98880996)
+[도메인 주도 설계로 시작하는 마이크로서비스 개발 : 국내 저자, 2021년](https://www.yes24.com/Product/Goods/98880996)
 
 [마이크로서비스 패턴 : 크리스 리처드슨, 2020년](https://www.yes24.com/Product/Goods/86542732)
 
