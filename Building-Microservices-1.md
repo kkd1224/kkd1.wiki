@@ -10,7 +10,7 @@
 
 [도메인 주도 설계로 시작하는 마이크로서비스 개발 : 국내 저자](https://www.yes24.com/Product/Goods/98880996)
 
-[도메인 주도 설계 첫걸음](https://www.yes24.com/Product/Goods/109708596)
+[도메인 주도 설계 첫걸음 : 블라드 코노노프](https://www.yes24.com/Product/Goods/109708596)
 
 [마이크로서비스 패턴](https://www.yes24.com/Product/Goods/86542732)
 
