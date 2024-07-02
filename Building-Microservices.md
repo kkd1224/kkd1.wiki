@@ -16,7 +16,7 @@
 
 [도메인 주도 설계 첫걸음 : 블라드 코노노프, 2022년](https://www.yes24.com/Product/Goods/109708596)
 
-**Chapter로 이동**
+**목차**
 
 [Chapter 1](https://github.com/kkd1224/kkd1/wiki/Building-Microservices-1)
 
