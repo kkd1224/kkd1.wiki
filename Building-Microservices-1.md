@@ -6,6 +6,8 @@
 
 [도메인 주도 설계](https://www.yes24.com/Product/Goods/5312881)
 
+[도메인 주도 설계 핵심](https://product.kyobobook.co.kr/detail/S000001804574)
+
 [도메인 주도 설계로 시작하는 마이크로서비스 개발](https://www.yes24.com/Product/Goods/98880996)
 
 [도메인 주도 설계 첫걸음](https://www.yes24.com/Product/Goods/109708596)
