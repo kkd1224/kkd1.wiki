@@ -2,10 +2,6 @@
 
 ### 저자 : 샘 뉴먼
 
-[Chapter 2](https://github.com/kkd1224/kkd1/wiki/Building-Microservices-2)
-
-[Chapter 3](https://github.com/kkd1224/kkd1/wiki/Building-Microservices-3)
-
 **관련도서들**
 
 [도메인 주도 설계 : 에릭 에반스, 2011년, 샘 뉴먼 추천](https://www.yes24.com/Product/Goods/5312881)
@@ -19,6 +15,12 @@
 [도메인 주도 설계로 시작하는 마이크로서비스 개발 : 국내 저자, 2021년](https://www.yes24.com/Product/Goods/98880996)
 
 [도메인 주도 설계 첫걸음 : 블라드 코노노프, 2022년](https://www.yes24.com/Product/Goods/109708596)
+
+**다른 Chapter로 이동**
+
+[Chapter 2](https://github.com/kkd1224/kkd1/wiki/Building-Microservices-2)
+
+[Chapter 3](https://github.com/kkd1224/kkd1/wiki/Building-Microservices-3)
 
 # Part 1. 기초
 
