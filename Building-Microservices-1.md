@@ -12,7 +12,7 @@
 
 [도메인 주도 설계 첫걸음 : 블라드 코노노프](https://www.yes24.com/Product/Goods/109708596)
 
-[마이크로서비스 패턴](https://www.yes24.com/Product/Goods/86542732)
+[마이크로서비스 패턴 : 크리스 리처드슨](https://www.yes24.com/Product/Goods/86542732)
 
 [클라우드 네이티브](https://www.yes24.com/Product/Goods/90462083)
 
