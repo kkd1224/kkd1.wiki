@@ -14,7 +14,7 @@
 
 [마이크로서비스 패턴 : 크리스 리처드슨](https://www.yes24.com/Product/Goods/86542732)
 
-[클라우드 네이티브](https://www.yes24.com/Product/Goods/90462083)
+[클라우드 네이티브 : 보리스 숄, 트렌트 스완슨, 피터 야우쇼베츠, 2020년](https://www.yes24.com/Product/Goods/90462083)
 
 # Part 1. 기초
 
