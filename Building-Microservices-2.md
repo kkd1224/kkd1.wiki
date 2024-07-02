@@ -148,3 +148,4 @@ DDD와 다른 방법론을 혼합하여 사용할 수도 있음
 
 어떤 방법론이 유일한 방법론이라고 한다면 그것은 거짓임
 
+[Chapter 3](https://github.com/kkd1224/kkd1/wiki/Building-Microservices-3)
