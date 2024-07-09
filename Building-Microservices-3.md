@@ -38,7 +38,7 @@
 
 출시 시간을 단축하고 싶으면, 가장 자주 변경되는 기능부터 분리
 
-CodeScene(https://www.codescene.com)과 같은 정적 분석 도구로 소스코드의 불안정한 부분 찾을 수 있음
+CodeScene(https://www.codescene.com) 같은 정적 분석 도구로 소스코드의 불안정한 부분 찾을 수 있음
 
 분리의 용이성 vs 분리의 이점 사이의 균형에 따라 결정
 
