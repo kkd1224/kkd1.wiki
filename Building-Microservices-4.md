@@ -62,6 +62,10 @@ HTTP 처럼 다양한 의미체계를 가지고 에러 처리를 해야 한다.
 
 하나의 마이크로서비스에서 여러 통신 방식을 혼합하여 사용할 수도 있다.
 
+### 4.4 동기식 블로킹
+
+
+
 **다음 Chapter로 이동**
 
 [Chapter 5](https://github.com/kkd1224/kkd1/wiki/Building-Microservices-5)
