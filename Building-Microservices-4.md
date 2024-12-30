@@ -148,6 +148,8 @@ HTTP 처럼 다양한 의미체계를 가지고 에러 처리를 해야 한다.
 
 이벤트 발행자는 무엇을 할지 결정하는 것을 수신자에게 맡김
 
+메시지는 전달 매체일 뿐이고 이벤트가 페이로드에 해당, 요청을 메시지로 전달할 수도 있음
+
 **다음 Chapter로 이동**
 
 [Chapter 5](https://github.com/kkd1224/kkd1/wiki/Building-Microservices-5)
